@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@nil2n/loupe — API Reference</title>
+    <link rel="stylesheet" href="./demo/shared.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand" href="./index.html">
+            <span>@nil2n/loupe</span>
+          </a>
+          <button
+            type="button"
+            class="brand-badge"
+            data-changelog-open
+            aria-haspopup="dialog"
+            aria-label="バージョン v0.0.1 の改定歴を表示"
+            title="改定歴を表示"
+          >
+            v0.0.1
+          </button>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="./index.html">Demo</a>
+          <a class="nav-link" href="./reference.html" aria-current="page">Reference</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <span class="eyebrow">API Reference</span>
+        <h1>Components &amp; Customization</h1>
+        <p>属性、イベント、メソッドの一覧です。</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>&lt;loupe-compare&gt;</h2>
+          <p>Before / After 画像比較コンポーネント</p>
+        </div>
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Type / Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>value</code></td>
+                <td><code>number</code> (50)</td>
+                <td>分割位置（0〜100%）</td>
+              </tr>
+              <tr>
+                <td><code>orientation</code></td>
+                <td><code>horizontal | vertical</code></td>
+                <td>比較方向</td>
+              </tr>
+              <tr>
+                <td><code>before-label</code> / <code>after-label</code></td>
+                <td><code>string</code></td>
+                <td>ラベルテキスト</td>
+              </tr>
+              <tr>
+                <td><code>hide-labels</code></td>
+                <td><code>boolean</code></td>
+                <td>ラベルを非表示</td>
+              </tr>
+              <tr>
+                <td><code>expandable</code></td>
+                <td><code>boolean</code></td>
+                <td>拡大ボタンを表示し <code>loupe-expand</code> を発火</td>
+              </tr>
+              <tr>
+                <td><code>theme</code></td>
+                <td><code>auto | light | dark</code></td>
+                <td>カラーテーマ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>&lt;loupe-box&gt;</h2>
+          <p>ネイティブ &lt;dialog&gt; による Top-Layer ライトボックス</p>
+        </div>
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute / Method</th>
+                <th>Type / Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>selector</code></td>
+                <td><code>string</code> (<code>[data-loupe]</code>)</td>
+                <td>自動バインド対象のセレクタ</td>
+              </tr>
+              <tr>
+                <td><code>loop</code></td>
+                <td><code>boolean</code> (true)</td>
+                <td>先頭・末尾でのループ移動</td>
+              </tr>
+              <tr>
+                <td><code>max-zoom</code></td>
+                <td><code>number</code> (4)</td>
+                <td>最大ズーム倍率</td>
+              </tr>
+              <tr>
+                <td><code>theme</code></td>
+                <td><code>auto | light | dark</code></td>
+                <td>カラーテーマ</td>
+              </tr>
+              <tr>
+                <td><code>openAt(index, items?)</code></td>
+                <td>Method</td>
+                <td>指定インデックスで開く</td>
+              </tr>
+              <tr>
+                <td><code>openCompare(detail)</code></td>
+                <td>Method</td>
+                <td>比較ビューをライトボックスで開く</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./demo/changelog-dialog.js"></script>
+  </body>
+</html>
