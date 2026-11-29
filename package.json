@@ -1,0 +1,45 @@
+{
+  "name": "@nil2n/loupe",
+  "version": "0.0.1",
+  "description": "Zero-dependency standalone Web Components for Before/After image comparison (<loupe-compare>) and Top-Layer image lightbox (<loupe-box>).",
+  "homepage": "https://nil2n.com/wc/loupe/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nil2n/wc-loupe.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/loupe.js",
+  "module": "./dist/loupe.js",
+  "types": "./dist/loupe.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/loupe.d.ts",
+      "import": "./dist/loupe.js"
+    },
+    "./iife": "./dist/loupe.iife.js"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp pack",
+    "build:site": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "test": "vp test run",
+    "test:watch": "vp test"
+  },
+  "devDependencies": {
+    "happy-dom": "latest",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.8.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@10.30.3"
+}

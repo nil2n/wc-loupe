@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@nil2n/loupe — Interactive Demo</title>
+    <link rel="stylesheet" href="./demo/shared.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">
+          <span>@nil2n/loupe</span>
+          <span class="brand-badge">v0.0.1</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="./index.html" aria-current="page">Demo</a>
+          <a class="nav-link" href="./reference.html">Reference</a>
+          <button type="button" class="theme-toggle" id="themeToggle">Theme: Light</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <span class="eyebrow">Zero-dependency Web Components</span>
+        <h1>Loupe — Image Compare &amp; Lightbox</h1>
+        <p>
+          Before/After 比較スライダー <code>&lt;loupe-compare&gt;</code> と、ネイティブ
+          <code>&lt;dialog&gt;</code> ベースの Top-Layer ライトボックス
+          <code>&lt;loupe-box&gt;</code>。
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Image Compare</h2>
+          <p>ドラッグおよびキーボード操作で Before / After を比較</p>
+        </div>
+        <loupe-compare
+          class="compare-frame"
+          value="50"
+          before-label="Daylight"
+          after-label="Evening"
+        >
+          <img slot="before" src="./assets/living-day.jpg" alt="Living room in daylight" />
+          <img slot="after" src="./assets/living-evening.jpg" alt="Living room in evening" />
+        </loupe-compare>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Article Column &amp; Expandable</h2>
+          <p>記事内の小さな比較画像からライトボックスで拡大確認する実用例</p>
+        </div>
+        <div class="editorial-row">
+          <loupe-compare
+            class="compare-frame"
+            value="42"
+            before-label="Daylight"
+            after-label="Evening"
+            expandable
+          >
+            <img slot="before" src="./assets/living-day.jpg" alt="Living room in daylight" />
+            <img slot="after" src="./assets/living-evening.jpg" alt="Living room in evening" />
+          </loupe-compare>
+          <div class="editorial-body">
+            <h3>自然光と間接照明のコントラスト</h3>
+            <p>
+              本文カラム内に配置したコンパクトな比較スライダーでは、細部の質感や陰影を確認しにくいことがあります。
+              <code>expandable</code> 属性を付けることで、右下のボタンから Top-Layer
+              ライトボックスへシームレスに拡大表示できます。
+            </p>
+            <p>
+              拡大後もそのままスライダー操作を維持できるため、事例紹介や建築・プロダクトのレビュー記事に適しています。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Vertical Orientation</h2>
+          <p>縦方向比較（<code>orientation="vertical"</code>）</p>
+        </div>
+        <div class="grid-2">
+          <loupe-compare
+            class="compare-frame"
+            orientation="vertical"
+            value="45"
+            before-label="Day"
+            after-label="Night"
+            expandable
+          >
+            <img slot="before" src="./assets/living-day.jpg" alt="Day" />
+            <img slot="after" src="./assets/living-evening.jpg" alt="Night" />
+          </loupe-compare>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Loupe Box Gallery</h2>
+          <p>クリックで Top-Layer 表示・ホイール/ダブルクリックでズーム・ドラッグでパン</p>
+        </div>
+        <div class="gallery-grid">
+          <a
+            class="gallery-item"
+            href="./assets/living-day.jpg"
+            data-loupe
+            data-caption="Living Room — Natural Daylight"
+          >
+            <img src="./assets/living-day.jpg" alt="Living Room Daylight" />
+            <div class="gallery-caption">Natural Daylight</div>
+          </a>
+          <a
+            class="gallery-item"
+            href="./assets/living-evening.jpg"
+            data-loupe
+            data-caption="Living Room — Warm Evening Lighting"
+          >
+            <img src="./assets/living-evening.jpg" alt="Living Room Evening" />
+            <div class="gallery-caption">Warm Evening Lighting</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <loupe-box selector="[data-loupe]" theme="light"></loupe-box>
+
+    <script type="module" src="./src/index.ts"></script>
+    <script>
+      const btn = document.getElementById('themeToggle');
+      const lb = document.querySelector('loupe-box');
+      const compares = document.querySelectorAll('loupe-compare');
+      let dark = false;
+
+      btn?.addEventListener('click', () => {
+        dark = !dark;
+        const theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        btn.textContent = dark ? 'Theme: Dark' : 'Theme: Light';
+        lb?.setAttribute('theme', theme);
+        compares.forEach((el) => el.setAttribute('theme', theme));
+      });
+    </script>
+  </body>
+</html>
